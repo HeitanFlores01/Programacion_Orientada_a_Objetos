@@ -1,0 +1,42 @@
+using Microsoft.CodeAnalysis.CSharp;
+using Sales.API.Constanst;
+using Sales.API.Database;
+using Sales.API.Dtos.Categories;
+using Sales.API.Dtos.Common;
+using Sales.API.Entities;
+
+namespace Sales.API.Services.Categories
+{
+    public class CategoryService : ICategoryService
+    {
+        private readonly SalesDbContext _context;
+        public CategoryService(SalesDbContext context)
+        {
+           _context = context;
+        }
+        public async Task<ResponseDto<ResponseCategoryDto>> CreateAsync(CreateCategoryDto dto)
+        {
+            CategoryEntity entity = new CategoryEntity
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = dto.Name,
+                Description = dto.Description,
+                IsActive = true
+            };
+
+            _context.Categories.Add(entity);
+            await _context.SaveChangesAsync();
+
+            return new ResponseDto<ResponseCategoryDto>
+            {
+                StatusCode = HttpStatusCode.CREATED,
+                Status = true,
+                Message = "Registro creado correctamente",
+                Data = new ResponseCategoryDto
+                {
+                    Id = entity.Id
+                }
+            };
+        }
+    }
+}

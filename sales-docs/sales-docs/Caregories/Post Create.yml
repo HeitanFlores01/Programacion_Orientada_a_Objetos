@@ -1,0 +1,23 @@
+info:
+  name: Post Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:5252/api/categories
+  body:
+    type: json
+    data: |-
+      {
+        "id": 5,
+        "name": "Vegetales",
+        "description": "cualquier cosa"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
